@@ -45,7 +45,17 @@ impl VhdTarget {
     /// larger than the data in the file, and [`Error::Unsupported`] for
     /// versions and disk types this crate does not read.
     pub fn new(file: Arc<dyn BlockTarget>) -> Result<Self> {
-        let layout = read_layout(&*file)?;
+        let len = Self::check(&*file)?;
+        Ok(Self {
+            data: WritableSlice::new(file, 0, len)?,
+        })
+    }
+
+    /// Reads `file` (a VHD opened read-only) and returns the length of the
+    /// disk [`VhdTarget::new`] would expose, or its refusal. Opens nothing
+    /// for writing, so an app can ask before it takes a write handle.
+    pub fn check(file: &dyn BlockSource) -> Result<u64> {
+        let layout = read_layout(file)?;
         match layout.footer.disk_type {
             DiskType::Fixed => {}
             DiskType::Dynamic | DiskType::Differencing => {
@@ -86,9 +96,7 @@ impl VhdTarget {
                 },
             ));
         }
-        Ok(Self {
-            data: WritableSlice::new(file, 0, len)?,
-        })
+        Ok(len)
     }
 }
 
