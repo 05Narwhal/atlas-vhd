@@ -32,7 +32,7 @@ Both formats are read-only.
 - **No `unsafe`.** The crate is `#![forbid(unsafe_code)]`.
 - **On-disk bytes are hostile.** Every length, offset and count read from a disk is validated before use. Damage is returned as an error, never a panic, an unchecked index or an unbounded loop.
 - **Lints enforce it.** Clippy's `indexing_slicing`, `arithmetic_side_effects`, `unwrap_used`, `expect_used` and `panic` lints are on for the library code.
-- **Read-only.** Nothing in this crate writes to a disk or image.
+- **Read-only, with one exception.** The readers write nothing. `vhd::VhdTarget` is an opt-in `BlockTarget` for a **fixed** VHD only: it exposes the data area, so the footer can never be reached, and refuses dynamic and differencing disks.
 - **Fuzzed.** A `cargo-fuzz` target in `fuzz/` runs the parser on arbitrary bytes.
 
 ## Install

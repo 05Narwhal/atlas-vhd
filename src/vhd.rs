@@ -92,6 +92,9 @@ const FOOTER: &str = "VHD footer";
 const HEADER: &str = "VHD dynamic header";
 const TABLE: &str = "VHD block allocation table";
 
+mod write;
+pub use write::VhdTarget;
+
 fn corrupt(what: &'static str, offset: u64, kind: CorruptKind) -> Error {
     Error::Corrupt(Corruption::new(what, Location::Byte(offset), kind))
 }
@@ -843,7 +846,7 @@ pub(crate) mod tests {
     }
 
     /// A fixed disk: the data, then the footer.
-    fn build_fixed(data: &[u8]) -> Vec<u8> {
+    pub(crate) fn build_fixed(data: &[u8]) -> Vec<u8> {
         let mut out = data.to_vec();
         out.extend(footer(data.len() as u64, 2, u64::MAX));
         out
@@ -851,7 +854,7 @@ pub(crate) mod tests {
 
     /// A dynamic (3) or differencing (4) disk. `blocks[i]` is `None` for a
     /// block never written, or `(bitmap byte, seed)` for a stored one.
-    fn build_dynamic(
+    pub(crate) fn build_dynamic(
         size: u64,
         disk_type: u32,
         blocks: &[Option<(u8, u8)>],

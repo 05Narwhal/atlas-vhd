@@ -9,8 +9,8 @@
 
 use std::sync::Arc;
 
-use atlas_vhd::vhd::VhdSource;
-use atlas_fs_core::io::block::{BlockSource, MemSource};
+use atlas_fs_core::io::block::{BlockSource, BlockTarget, MemSource, MemTarget};
+use atlas_vhd::vhd::{VhdSource, VhdTarget};
 use libfuzzer_sys::fuzz_target;
 
 /// Most disk bytes read per input, so a large claimed size costs little time.
@@ -19,6 +19,13 @@ const READ_LIMIT: u64 = 1 << 20;
 const STEP: usize = 64 * 1024 + 1;
 
 fuzz_target!(|data: &[u8]| {
+    // The writer: only a fixed disk opens, and a write never reaches the footer.
+    if let Ok(target) = VhdTarget::new(Arc::new(MemTarget::new(data.to_vec()))) {
+        let len = target.len();
+        for at in [0, len / 2, len.saturating_sub(3), len] {
+            let _ = target.write_at(at, &[0xC3; 7]);
+        }
+    }
     let file: Arc<dyn BlockSource> = Arc::new(MemSource::new(data));
     let parent: Arc<dyn BlockSource> = Arc::new(MemSource::new(vec![0xA5u8; 8192]));
     let Ok(disk) = VhdSource::new(file, Some(parent)) else {
