@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 26.1.1-a
 
+- Version moves to 26.1.1-a with the rest of the atlas crates (no licence change: MIT OR Apache-2.0).
 - New: `vhd::VhdTarget`: a writable target for fixed VHDs (the footer is out of reach).
 
 ## 26.0.2-a
