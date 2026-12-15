@@ -53,3 +53,6 @@
 
 pub mod vhd;
 pub mod vhdx;
+
+mod capabilities;
+pub use capabilities::CAPABILITIES;

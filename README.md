@@ -84,3 +84,14 @@ Licensed under either of Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-A
 | [`atlas-bitlocker`](https://github.com/05Narwhal/atlas-bitlocker) | Read BitLocker encrypted volumes: FVE metadata, password and recovery-password unlock, AES-XTS and AES-CBC sector decryption |
 
 Made by Julian A. Loy · [julianloy.com](https://julianloy.com) · [Documentation](https://disk-atlas.julianloy.com/docs)
+## Capabilities
+
+<!-- capabilities:vhd -->
+**VHD and VHDX** (image)
+
+| Feature | Read | Write |
+|---|---|---|
+| Browse | implemented: fixed, dynamic and differencing | - |
+| Dynamic image | implemented | - |
+| Overwrite | - | partial: fixed VHD through the raw path; dynamic and differencing images are read-only |
+<!-- /capabilities:vhd -->
