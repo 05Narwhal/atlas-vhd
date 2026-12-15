@@ -6,8 +6,8 @@
 use atlas_fs_core::capability::{Capabilities, Cell, Feature as F, Kind, Level as L};
 
 const VHD_READ: &[Cell] = &[
-    Cell::new(F::Browse, L::Implemented).note("fixed, dynamic and differencing"),
-    Cell::new(F::DynamicImage, L::Implemented),
+    Cell::new(F::Browse, L::GeneratedImages).proof("doc:tools/y5/diff-check.sh").note("fixed and dynamic made by qemu-img, a FAT volume inside; differencing is read, not differentially checked"),
+    Cell::new(F::DynamicImage, L::GeneratedImages).proof("doc:tools/y5/diff-check.sh"),
 ];
 
 const VHD_WRITE: &[Cell] = &[Cell::new(F::Overwrite, L::Partial)

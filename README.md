@@ -91,7 +91,7 @@ Made by Julian A. Loy · [julianloy.com](https://julianloy.com) · [Documentatio
 
 | Feature | Read | Write |
 |---|---|---|
-| Browse | implemented: fixed, dynamic and differencing | - |
-| Dynamic image | implemented | - |
+| Browse | generated images (`doc:tools/y5/diff-check.sh`): fixed and dynamic made by qemu-img, a FAT volume inside; differencing is read, not differentially checked | - |
+| Dynamic image | generated images (`doc:tools/y5/diff-check.sh`) | - |
 | Overwrite | - | partial: fixed VHD through the raw path; dynamic and differencing images are read-only |
 <!-- /capabilities:vhd -->
