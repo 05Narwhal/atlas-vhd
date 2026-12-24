@@ -352,7 +352,7 @@ fn open_parent(
         } else {
             folder.join(candidate)
         };
-        if resolved.is_file() {
+        if crate::link::may_follow(child, &resolved) && resolved.is_file() {
             return open_depth(&resolved, depth.saturating_add(1));
         }
     }
