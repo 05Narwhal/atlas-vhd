@@ -10,7 +10,7 @@
 
 - **VHD** (`vhd`): fixed, dynamic and **differencing** images.
 - **VHDX** (`vhdx`): the Hyper-V format.
-- Block allocation tables are bounds-checked. Blocks that were never written read as zeros, or from the **parent disk** of a differencing image.
+- Block allocation tables are bounds-checked. Blocks that were never written read as zeros, or from the **parent disk** of a differencing image. A parent path that leads to a device or to a network share other than the image's own is not followed.
 - The VHDX log is never replayed; `VhdxSource::has_log` tells a caller whether the file names one.
 
 ## Quick start
