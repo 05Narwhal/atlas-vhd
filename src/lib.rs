@@ -6,7 +6,8 @@
 //! [`vhd`] reads `.vhd` files (fixed, dynamic and differencing) and [`vhdx`]
 //! reads Hyper-V `.vhdx` files. Both present the disk as a `BlockSource`;
 //! blocks that were never written read as zeros, or from the parent disk
-//! of a differencing image.
+//! of a differencing image. A fixed `.vhd` can also be written, through
+//! [`vhd::VhdTarget`].
 //!
 //! ```no_run
 //! use std::path::Path;
@@ -20,7 +21,7 @@
 //! # Ok(())
 //! # }
 //! ```
-
+#![doc = include_str!("../docs/guide.md")]
 #![forbid(unsafe_code)]
 // On-disk bytes are hostile. These lints make the usual ways of trusting
 // them (unchecked indexing, arithmetic and casts, panicking shortcuts) fail

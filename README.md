@@ -25,7 +25,7 @@ let vhdx = atlas_vhd::vhdx::open(Path::new("disk.vhdx"))?;
 println!("{} and {} bytes of disk", vhd.len(), vhdx.len());
 ```
 
-Both formats are read-only.
+Opening an image never writes to it. A fixed VHD can also be written, through `vhd::VhdTarget`.
 
 ## Safety and robustness
 
